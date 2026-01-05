@@ -49,9 +49,21 @@
               <li>
                 <a href="#" class="block py-2 pl-3 pr-4 text-gray-700 hover:bg-blue-800 hover:text-white md:hover:bg-transparent md:border-0 md:hover:text-blue-800 md:p-0 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-blue-800 dark:hover:text-white md:dark:hover:bg-transparent">Blog</a>
               </li>
+              {% if user.is_authenticated %}
               <li>
-                <a href="#" class="block py-2 pl-3 pr-4 text-gray-700 hover:bg-blue-800 hover:text-white md:hover:bg-transparent md:border-0 md:hover:text-blue-800 md:p-0 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-blue-800 dark:hover:text-white md:dark:hover:bg-transparent">Login</a>
+                <span class="block py-2 pl-3 pr-4 text-gray-500 md:p-0">Welcome, {{ user.username }}!</span>
               </li>
+              <li>
+                <a href="{% url 'account_logout' %}" class="block py-2 pl-3 pr-4 text-gray-700 hover:bg-blue-800 hover:text-white md:hover:bg-transparent md:border-0 md:hover:text-blue-800 md:p-0 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-blue-800 dark:hover:text-white md:dark:hover:bg-transparent">Logout</a>
+              </li>
+              {% else %}
+              <li>
+                <a href="{% url 'account_login' %}" class="block py-2 pl-3 pr-4 text-gray-700 hover:bg-blue-800 hover:text-white md:hover:bg-transparent md:border-0 md:hover:text-blue-800 md:p-0 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-blue-800 dark:hover:text-white md:dark:hover:bg-transparent">Login</a>
+              </li>
+              <li>
+                <a href="{% url 'account_signup' %}" class="block py-2 pl-3 pr-4 text-white bg-blue-600 rounded-sm hover:bg-blue-800 md:p-2 dark:text-white">Sign Up</a>
+              </li>
+              {% endif %}
             </ul>
           </div>
         </div>

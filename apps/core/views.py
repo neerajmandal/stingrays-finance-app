@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 import json
 
 # Create your views here.
@@ -13,6 +14,11 @@ def pricing(request):
 
 def free_tools(request):
     return render(request, 'core/free-tools.html')
+
+@login_required
+def welcome(request):
+    """Welcome page after signup showing subscription status"""
+    return render(request, 'core/welcome.html')
 
 def calculate_compound_interest(initial_investment, monthly_contribution, annual_return, years):
     """
